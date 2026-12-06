@@ -66,6 +66,9 @@ EXTRA = {
     ),
     "zuba": dict(
         why=[
+            ("یاریدەدەری فرۆشتن", "A sales copilot",
+             "هەموو بەیانییەک پلانی ئەمڕۆ ئامادەیە: کێ دەبێت پارە بدات، قەرزی کۆن و چی بکڕیت. پرسیارەکانت بە زمانی خۆت بکە.",
+             "Every morning the plan is ready: who should pay today, debts that went quiet and what to reorder. Ask your own questions in your own language."),
             ("قەرز و پارە لە یەک شوێن", "Debt and money in one place",
              "دەفتەری قەرزی کڕیار و دابینکەر بە حیسابی خۆکار.",
              "Customer and supplier ledgers calculated automatically."),
@@ -87,8 +90,8 @@ EXTRA = {
              "پسوولە، پێشکەشکردن، گەڕاندنەوە و پارەدان.",
              "Invoices, quotations, returns and payments."),
         ],
-        stats=[("١٥", "تایبەتمەندی سەرەکی", "core features"),
-               ("٣", "زمان لەگەڵ RTL", "languages with RTL"),
+        stats=[("١٩", "تایبەتمەندی سەرەکی", "core features"),
+               ("٣", "زمان لە هەموو شاشەکان", "languages on every screen"),
                ("∞", "لق و کۆگا", "branches and warehouses")],
         packages=[
             ("سەرەتا", "Starter", "٩٠٠ دۆلار+", "$900+", "١ کۆگا، ٣ بەکارهێنەر", "1 warehouse, 3 users"),
@@ -253,6 +256,9 @@ ENRICH = {
     ),
     "zuba": dict(
         features=[
+            ("یاریدەدەری فرۆشتن: پلانی ئەمڕۆ و وەڵامی پرسیار", "Sales copilot: a daily plan and answers to your questions"),
+            ("کێ ئەمڕۆ دەبێت پارە بدات و کام قەرز کۆن بووە", "Who should pay today, and which debts went quiet"),
+            ("پێشنیاری کڕین بەپێی خێرایی فرۆشتنی هەر کاڵایەک", "What to reorder, from how fast each product sells"),
             ("فرۆشتن و چاپکردنی پسووڵە", "Sales and printable invoices"),
             ("پێشکەشکردن و پێشنووس", "Quotations and offers"),
             ("گەڕاندنەوەی کاڵا و داشکاندن", "Returns and discounts"),
@@ -263,7 +269,8 @@ ENRICH = {
             ("پارە، خەرجی و سەندوق", "Cash, expenses and cashbox"),
             ("ڕاپۆرت و قازانجی خاوێن", "Reports and net profit"),
             ("بەکارهێنەر، ڕۆڵ و دەسەڵات", "Users, roles and permissions"),
-            ("سێ زمان + ڕاستبۆچەپ (RTL)", "Three languages with full RTL"),
+            ("داخستنی شەو: لە دەرەوەی کاتی کار تەنها بەڕێوەبەر دەچێتە ژوورەوە", "Night lock: outside working hours only managers can sign in"),
+            ("هەموو شاشەکان بە کوردی، عەرەبی و ئینگلیزی", "Every screen in Kurdish, Arabic and English"),
             ("گەڕانی خێرا بە بارکۆد و مۆبایل", "Fast search by barcode and phone"),
             ("پۆرتاڵی وێب بۆ کڕیار: باڵانس، قەرز و پسوولە", "Customer web portal: balance, debt and invoices"),
             ("فرۆشگای گشتی بۆ کڕیارانی نوێ", "Public storefront for new customers"),
@@ -274,6 +281,8 @@ ENRICH = {
             ("داتای کۆن دەگوازرێتەوە؟", "Is migration possible?", "بەڵێ، کاڵا، کڕیار، قەرز و دابینکەران.", "Yes — products, customers, debt and suppliers."),
             ("چەند بەکارهێنەر؟", "How many users?", "بەپێی پاکێج، لە ٣ بۆ بێ سنوور.", "By package, from 3 to unlimited."),
             ("پشتگیری و راهێنان؟", "Support and training?", "راهێنانی کارمەندان لە کاتی دامەزراندن و ٣ مانگ پشتگیری.", "Staff training at setup and 3 months of support."),
+            ("یاریدەدەرەکە داتاکەم دەگۆڕێت؟", "Can the copilot change my data?", "نا. تەنها دەخوێنێتەوە، بە هەمان حیسابی شاشەکان. تێچوو و قازانج لەو بەکارهێنەرانە دەشاردرێتەوە کە دەسەڵاتیان نییە.", "No. It only reads, using the same calculations as the screens. Cost and profit are hidden from users who are not allowed to see them."),
+            ("یاریدەدەرەکە ئینتەرنێتی پێویستە؟", "Does the copilot need the internet?", "پلانی ئەمڕۆ بەبێ زیرەکی دەستکرد کار دەکات. چاتەکە لە ڕێگەی Google Gemini وەڵام دەداتەوە، بۆیە ئینتەرنێت و کلیلی Gemini پێویستە.", "The daily plan needs no AI. The chat answers through Google Gemini, so it needs internet access and a Gemini key."),
         ],
     ),
     "kapitan": dict(
