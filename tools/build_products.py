@@ -90,7 +90,7 @@ EXTRA = {
              "پسوولە، پێشکەشکردن، گەڕاندنەوە و پارەدان.",
              "Invoices, quotations, returns and payments."),
         ],
-        stats=[("١٩", "تایبەتمەندی سەرەکی", "core features"),
+        stats=[("٢٠", "تایبەتمەندی سەرەکی", "core features"),
                ("٣", "زمان لە هەموو شاشەکان", "languages on every screen"),
                ("∞", "لق و کۆگا", "branches and warehouses")],
         packages=[
@@ -270,7 +270,8 @@ ENRICH = {
             ("ڕاپۆرت و قازانجی خاوێن", "Reports and net profit"),
             ("بەکارهێنەر، ڕۆڵ و دەسەڵات", "Users, roles and permissions"),
             ("داخستنی شەو: لە دەرەوەی کاتی کار تەنها بەڕێوەبەر دەچێتە ژوورەوە", "Night lock: outside working hours only managers can sign in"),
-            ("هەموو شاشەکان بە کوردی، عەرەبی و ئینگلیزی", "Every screen in Kurdish, Arabic and English"),
+            ("هەموو شاشەکان بە کوردی، عەرەبی و ئینگلیزی، ڕووناک یان تاریک", "Every screen in Kurdish, Arabic and English, light or dark"),
+            ("پەڕەی پشتگیری: واتسئاپ و وەڵامی پرسیارە باوەکان", "Built-in support page: WhatsApp and answers to common questions"),
             ("گەڕانی خێرا بە بارکۆد و مۆبایل", "Fast search by barcode and phone"),
             ("پۆرتاڵی وێب بۆ کڕیار: باڵانس، قەرز و پسوولە", "Customer web portal: balance, debt and invoices"),
             ("فرۆشگای گشتی بۆ کڕیارانی نوێ", "Public storefront for new customers"),
