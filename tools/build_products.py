@@ -405,8 +405,7 @@ BODY = """<main class="product-page">
           <div class="pp-meta">
             <div class="pp-price"><span class="mono"><span class="ku">نرخ</span><span class="en">price</span></span><b>{price}</b><small><span class="ku">{price_ku}</span><span class="en">{price_en}</span></small></div>
             <a class="btn btn-gold" href="{wa}" target="_blank" rel="noopener"><span class="ku">پەیوەندی بکە</span><span class="en">Get in touch</span></a>
-            <a class="btn btn-ghost" href="../assets/pdf/{catalog}" download><span class="ku">داگرتنی کاتالۆگی PDF</span><span class="en">Download PDF catalogue</span></a>
-          </div>
+{demo_btn}{catalog_btn}          </div>
         </div>
         <div class="pp-shot"><img src="../assets/shots/{hero}" alt="{en} screenshot"></div>
       </div>
@@ -454,33 +453,7 @@ BODY = """<main class="product-page">
     </div>
   </section>
 
-  <section class="section pp-packages">
-    <div class="wrap">
-      <div class="mono kicker">PACKAGES</div>
-      <h2><span class="ku">پاکێج و نرخ</span><span class="en">Packages and pricing</span></h2>
-      <div class="pkg-grid">{packages}</div>
-    </div>
-  </section>
-
-  <section class="section pp-downloads">
-    <div class="wrap">
-      <div class="mono kicker">DOWNLOADS</div>
-      <h2><span class="ku">داگرتنەکان</span><span class="en">Downloads</span></h2>
-      <p class="pp-note"><span class="ku">پەڕەی بەرهەم و کاتالۆگەکانی PDF.</span><span class="en">Product sheet and the PDF catalogues.</span></p>
-      <div class="dl-grid">{pdfs}</div>
-      <div class="pdf-preview">
-        <div class="pdf-preview-head">
-          <span class="mono">PDF PREVIEW</span>
-          <a class="product-link" href="../assets/pdf/{preview_pdf}" target="_blank" rel="noopener"><span class="ku">کردنەوە</span><span class="en">Open</span> ↗</a>
-        </div>
-        <a class="pdf-thumb" href="../assets/pdf/{preview_pdf}" target="_blank" rel="noopener">
-          <img src="../assets/pdf/preview/{preview_key}.webp" alt="{en} PDF preview" loading="lazy">
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section pp-faq">
+{packages_block}{downloads_block}  <section class="section pp-faq">
     <div class="wrap">
       <div class="mono kicker">FAQ</div>
       <h2><span class="ku">پرسیارە باوەکان</span><span class="en">Common questions</span></h2>
@@ -525,6 +498,7 @@ BODY = """<main class="product-page">
         <a href="zuba.html"><span class="ku">زوبا</span><span class="en">Zuba</span></a>
         <a href="kapitan.html"><span class="ku">کاپیتان پۆس</span><span class="en">Kapitan POS</span></a>
         <a href="exam.html"><span class="ku">سیستەمی تاقیکردنەوە</span><span class="en">Exam system</span></a>
+        <a href="realestate.html"><span class="ku">سیستەمی خانوبەرە</span><span class="en">Real-estate system</span></a>
         <a href="custom.html"><span class="ku">پرۆژەی تایبەت</span><span class="en">Custom build</span></a>
       </div>
       <div class="foot-col">
@@ -554,6 +528,39 @@ BODY = """<main class="product-page">
 </body>
 </html>
 """
+
+PACKAGES_TPL = """  <section class="section pp-packages">
+    <div class="wrap">
+      <div class="mono kicker">PACKAGES</div>
+      <h2><span class="ku">پاکێج و نرخ</span><span class="en">Packages and pricing</span></h2>
+      <div class="pkg-grid">{packages}</div>
+    </div>
+  </section>
+
+"""
+
+DOWNLOADS_TPL = """  <section class="section pp-downloads">
+    <div class="wrap">
+      <div class="mono kicker">DOWNLOADS</div>
+      <h2><span class="ku">داگرتنەکان</span><span class="en">Downloads</span></h2>
+      <p class="pp-note"><span class="ku">پەڕەی بەرهەم و کاتالۆگەکانی PDF.</span><span class="en">Product sheet and the PDF catalogues.</span></p>
+      <div class="dl-grid">{pdfs}</div>
+      <div class="pdf-preview">
+        <div class="pdf-preview-head">
+          <span class="mono">PDF PREVIEW</span>
+          <a class="product-link" href="../assets/pdf/{preview_pdf}" target="_blank" rel="noopener"><span class="ku">کردنەوە</span><span class="en">Open</span> ↗</a>
+        </div>
+        <a class="pdf-thumb" href="../assets/pdf/{preview_pdf}" target="_blank" rel="noopener">
+          <img src="../assets/pdf/preview/{preview_key}.webp" alt="{en} PDF preview" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+"""
+
+CATALOG_BTN = '            <a class="btn btn-ghost" href="../assets/pdf/{catalog}" download><span class="ku">داگرتنی کاتالۆگی PDF</span><span class="en">Download PDF catalogue</span></a>\n'
+DEMO_BTN = '            <a class="btn btn-ghost" href="{demo}" target="_blank" rel="noopener"><span class="ku">بینینی دیمۆی ڕاستەوخۆ</span><span class="en">Try the live demo</span> ↗</a>\n'
 
 WORKS_HTML = '<div class="pp-work"><img src="../assets/shots/app-poshya.webp" alt="Poshya" loading="lazy"><div><b><span class="ku">پۆشیا</span><span class="en">Poshya</span></b><p><span class="ku">بازاڕگەیەکی مۆدەی سێ زمانەیە بۆ کڕیار و فرۆشگاکان لە کوردستان و عێراق.</span><span class="en">A trilingual fashion marketplace for shoppers and stores across Kurdistan and Iraq.</span></p></div></div>\n<div class="pp-work"><div><b><span class="ku">فێرگە</span><span class="en">Ferga</span></b><p><span class="ku">مارکێتپلەیسێکی خوێندنە کە خوێندکاران بە مامۆستا و سەنتەر و قوتابخانەکان دەگەینێت.</span><span class="en">An ed-tech marketplace connecting students with tutors, centres and schools.</span></p></div></div>\n<div class="pp-work"><img src="../assets/shots/ecommerce-jumla.webp" alt="Jumla Iraq" loading="lazy"><div><b><span class="ku">جوملە عێراق</span><span class="en">Jumla Iraq</span></b><p><span class="ku">بازاڕگەیەکی B2B بۆ کۆمپانیا و فرۆشیارەکانی عێراق کە داواکاری نرخ و کاتالۆگی کۆ لە یەک شوێن کۆ دەکاتەوە.</span><span class="en">A B2B wholesale marketplace connecting Iraqi businesses with verified suppliers.</span></p></div></div>\n<div class="pp-work"><img src="../assets/shots/website-shaz.webp" alt="Shaz Print" loading="lazy"><div><b><span class="ku">شاز</span><span class="en">Shaz Print</span></b><p><span class="ku">ماڵپەڕێکی کوردی و ڕاست بۆ چەپ بۆ کۆمپانیایەکی چاپ و ڕیکلام لە گەرمیان.</span><span class="en">A Kurdish RTL marketing site for a print and advertising company in Garmian.</span></p></div></div>\n<div class="pp-work"><img src="../assets/shots/exam-puplis.webp" alt="Puplis" loading="lazy"><div><b><span class="ku">پوپلیس</span><span class="en">Puplis</span></b><p><span class="ku">سیستەمێکی تاقیکردنەوەی ئۆفلاینە بۆ پەیمانگا و زانکۆکان کە لە کاتی تاقیکردنەوەدا پێویستی بە ئینتەرنێت نییە.</span><span class="en">An offline exam platform for institutes and universities that needs no internet during the test.</span></p></div></div>'
 
@@ -588,11 +595,13 @@ def build():
             for n_ku, n_en, pr_ku, pr_en, note_ku, note_en in p.get("packages", []))
 
         mkt = marketing_pdfs(p["key"])
+        has_pdf = bool(p.get("pdfs")) or bool(mkt)
         dl = []
         for f, l_ku, l_en in mkt:
             dl.append((f, f"کاتالۆگی فەرمی، {l_ku}", f"Marketing catalogue — {l_en}"))
-        dl.append((p["pdfs"][0][0], "پەڕەی بەرهەم (١ لاپەڕە)", "Product sheet (1 page)"))
-        for f, ku, en in p["pdfs"][1:]:
+        if p.get("pdfs"):
+            dl.append((p["pdfs"][0][0], "پەڕەی بەرهەم (١ لاپەڕە)", "Product sheet (1 page)"))
+        for f, ku, en in p.get("pdfs", [])[1:]:
             if not f.startswith("marketing/"):
                 dl.append((f, ku, en))
         for f, ku, en in EXTRA_DOWNLOADS.get(p["key"], []):
@@ -605,8 +614,8 @@ def build():
             f'<b><span class="ku">{ku}</span><span class="en">{en}</span></b>'
             f'<span class="dl-arrow">↓</span></a>' for f, ku, en in dl)
 
-        catalog = mkt[0][0] if mkt else p["pdfs"][0][0]
-        preview_pdf = mkt[0][0] if mkt else p["pdfs"][0][0]
+        catalog = mkt[0][0] if mkt else (p["pdfs"][0][0] if p.get("pdfs") else "")
+        preview_pdf = catalog
         preview_key = ("mkt-" + p["key"]) if mkt else p["key"]
 
         faq = "\n".join(
@@ -626,6 +635,10 @@ def build():
   </section>""")
         else:
             works_block = ""
+        packages_block = PACKAGES_TPL.format(packages=packages) if packages else ""
+        downloads_block = DOWNLOADS_TPL.format(pdfs=pdfs, preview_pdf=preview_pdf, preview_key=preview_key, en=p["en"]) if has_pdf else ""
+        catalog_btn = CATALOG_BTN.format(catalog=catalog) if has_pdf else ""
+        demo_btn = DEMO_BTN.format(demo=p["demo"]) if p.get("demo") else ""
         shots_class = " single" if len(p["shots"]) == 1 else (" triple" if len(p["shots"]) == 3 else "")
         html_out = (HEAD + BODY).format(
             key=p["key"], ku=p["ku"], en=p["en"],
@@ -639,6 +652,8 @@ def build():
             catalog=catalog, preview_pdf=preview_pdf, preview_key=preview_key,
             wa=WA, phone=PHONE, phone_raw=PHONE.replace(" ", ""), mail=MAIL,
             works=works_block, shots_class=shots_class,
+            packages_block=packages_block, downloads_block=downloads_block,
+            catalog_btn=catalog_btn, demo_btn=demo_btn,
         )
         with open(os.path.join(OUT, p["key"] + ".html"), "w", encoding="utf-8") as f:
             f.write(html_out)

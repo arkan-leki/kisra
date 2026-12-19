@@ -140,6 +140,12 @@ html[lang="en"] .stat b{font-family:var(--font-latin);font-weight:800}
 
 /* ---------- products ---------- */
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.products-grid .product-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.product-wide-body{display:flex;flex-direction:column;gap:8px;height:100%;justify-content:center}
+.product-wide h3{font-size:24px}
+.product-wide p{min-height:0}
+.product-wide .product-foot{gap:18px}
+.product-wide .product-foot .price{margin-inline-end:auto}
 .product{
   background:#fff;border:1px solid var(--paper-200);border-radius:var(--radius);
   padding:16px;display:flex;flex-direction:column;gap:14px;
@@ -270,6 +276,7 @@ footer .wrap{position:relative}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .products-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid .product-wide{grid-template-columns:1fr}
   .services-grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:repeat(2,1fr)}
   .clients-grid{grid-template-columns:repeat(4,1fr)}
