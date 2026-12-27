@@ -367,7 +367,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="product">
 <meta property="og:title" content="{ku} — Kisra Tech">
 <meta property="og:description" content="{tag_ku}">
-<meta property="og:image" content="https://arkan-leki.github.io/kisra/assets/og-image.jpg">
+<meta property="og:image" content="https://arkan-leki.github.io/kisra/assets/{og_image}">
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -641,6 +641,7 @@ def build():
         demo_btn = DEMO_BTN.format(demo=p["demo"]) if p.get("demo") else ""
         shots_class = " single" if len(p["shots"]) == 1 else (" triple" if len(p["shots"]) == 3 else "")
         html_out = (HEAD + BODY).format(
+            og_image="og-realestate.jpg" if p["key"] == "realestate" else "og-image.jpg",
             key=p["key"], ku=p["ku"], en=p["en"],
             tag_ku=html.escape(p["tag_ku"]), tag_en=html.escape(p["tag_en"]),
             price=p["price"], price_ku=p["price_ku"], price_en=p["price_en"],
